@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Chat</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#6ee7b7;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+      --shadow: 0 6px 18px rgba(2,6,23,0.6);
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+      color-scheme: dark;
+    }
+
+    /* reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+
+    body{
+      background: linear-gradient(180deg,#071029 0%, #071427 60%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      font-size:16px;
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:980px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+    }
+
+    /* در موبایل ستون‌ها زیر هم قرار بگیرند */
+    @media (max-width:780px){
+      .wrap{grid-template-columns:1fr; padding-bottom:12px}
+    }
+
+    /* سایدبار */
+    .sidebar{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:20px;
+      border-right:1px solid rgba(255,255,255,0.03);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      min-height:420px;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#34d399);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;color:#022; font-size:18px;
+      box-shadow: 0 6px 14px rgba(52,211,153,0.12);
+    }
+    .brand h2{font-size:18px;line-height:1;color:#e6eef8}
+    .brand p{font-size:12px;color:var(--muted);margin-top:2px}
+
+    /* فرم نام کاربری */
+    .user-set{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    #username{
+      flex:1;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:var(--glass);
+      color:inherit;
+      outline:none;
+      transition:box-shadow .18s, transform .08s;
+    }
+    #username:focus{box-shadow:0 4px 14px rgba(110,231,183,0.08); transform:translateY(-1px)}
+
+    #set-username{
+      padding:10px 12px;
+      border-radius:10px;
+      border:none;
+      background:linear-gradient(90deg,var(--accent),#34d399);
+      color:#042018;
+      font-weight:600;
+      cursor:pointer;
+      transition:transform .12s, filter .12s;
+    }
+    #set-username:hover{transform:translateY(-3px); filter:brightness(1.02)}
+    #set-username:active{transform:translateY(-1px)}
+
+    /* اطلاعات کاربر / وضعیت */
+    .meta{
+      margin-top:6px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* پنل اصلی چت */
+    .chat-panel{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      min-height:420px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    }
+
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .header h1{
+      font-size:20px;
+      margin:0;
+      letter-spacing:0.2px;
+    }
+    .header .status{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* باکس چت */
+    #chat-container{
+      flex:1;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      overflow:auto;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    /* پیام‌ها */
+    .message{
+      max-width:78%;
+      padding:10px 14px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.03);
+      color: #e6eef8;
+      font-size:14px;
+      line-height:1.35;
+      box-shadow: 0 2px 8px rgba(2,6,23,0.45);
+      word-wrap:break-word;
+    }
+    .message.me{
+      align-self:flex-end;
+      background:linear-gradient(90deg, rgba(110,231,183,0.12), rgba(110,231,183,0.06));
+      color:#dffcf0;
+    }
+    .message.admin{
+      align-self:flex-start;
+      background:linear-gradient(90deg, rgba(99,102,241,0.06), rgba(99,102,241,0.03));
+      color:#e6eef8;
+    }
+    .meta-line{
+      font-size:12px;color:var(--muted);margin-top:6px;
+    }
+
+    /* پنل پیام‌رسانی پایینی */
+    .composer{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    #message{
+      flex:1;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.03);
+      background:transparent;
+      color:inherit;
+      outline:none;
+    }
+    #message:disabled{opacity:0.6}
+
+    #send{
+      padding:10px 16px;
+      border-radius:10px;
+      background:linear-gradient(90deg,#2563eb,#60a5fa);
+      color:white;border:none;font-weight:700;
+      cursor:pointer;
+      transition:transform .12s, box-shadow .12s;
+    }
+    #send:disabled{opacity:0.5; cursor:not-allowed}
+    #send:hover:not(:disabled){transform:translateY(-2px); box-shadow:0 8px 26px rgba(37,99,235,0.12)}
+
+    /* کمک‌های ظاهری */
+    .hint{font-size:13px;color:var(--muted)}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* اسکرول سفارشی */
+    #chat-container::-webkit-scrollbar{width:10px}
+    #chat-container::-webkit-scrollbar-thumb{
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border-radius:10px;
+      border:2px solid rgba(0,0,0,0.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-label="Chat application">
+    <aside class="sidebar" aria-hidden="false">
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <h2>Chat</h2>
+          <p>چت با ادمین — سریع و امن</p>
+        </div>
+      </div>
+
+      <div>
+        <label class="small" for="username">نام شما</label>
+        <div class="user-set" style="margin-top:8px">
+          <input id="username" type="text" placeholder="نام خود را وارد کنید" required aria-label="username">
+          <button id="set-username" aria-label="set username">Set</button>
+        </div>
+        <div class="meta" id="user-meta">نام وارد نشده</div>
+      </div>
+
+      <div>
+        <p class="hint">راهنما: بعد از تنظیم نام، فیلد پیام فعال می‌شود و می‌توانید چت شروع کنید.</p>
+      </div>
+
+      <div style="margin-top:auto">
+        <p class="small">نسخه زیبا شده — طراحی مدرن</p>
+      </div>
+    </aside>
+
+    <section class="chat-panel" aria-live="polite">
+      <div class="header">
+        <h1>Chat with Admin</h1>
+        <div class="status" id="status">وضعیت: آفلاین</div>
+      </div>
+
+      <div id="chat-container" aria-label="chat messages">
+        <!-- پیام‌ها اینجا قرار می‌گیرند -->
+        <div class="message admin">
+          سلام! خوش آمدید — هر زمان آماده بودید پیام بفرستید.
+          <div class="meta-line">Admin • اکنون</div>
+        </div>
+      </div>
+
+      <div class="composer" aria-label="message composer">
+        <input type="text" id="message" placeholder="پیام خود را بنویسید..." disabled aria-label="message">
+        <button id="send" disabled aria-label="send message">Send</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>

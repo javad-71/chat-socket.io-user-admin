@@ -1,0 +1,31 @@
+const mongoose =require('mongoose');
+
+const message= new mongoose.Schema({
+    senderId:{
+        type:String,
+       
+    },
+    receiverId:{
+        type:String,
+       
+    },
+    username:{
+        type:String,
+       
+    },
+    typeuser:{
+        type:String,
+        enum:['user','admin'],
+        default:'user'
+    },
+    text:{
+        type:String,
+        required:true
+    }
+},
+{
+    timestamps:true
+}
+);  
+const Message= mongoose.model('Message',message);
+module.exports=Message;

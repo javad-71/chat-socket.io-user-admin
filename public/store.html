@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>فروشگاه لباس مدرن</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom fonts and Persian support */
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #f9fafb;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap');
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #a78bfa;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-700">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <h1 class="text-3xl font-extrabold tracking-wide">فروشگاه لباس مدرن</h1>
+      <nav class="space-x-6 hidden md:flex">
+        <a href="#products" class="hover:text-yellow-300 transition">محصولات</a>
+        <a href="#about" class="hover:text-yellow-300 transition">درباره ما</a>
+        <a href="#contact" class="hover:text-yellow-300 transition">تماس با ما</a>
+      </nav>
+      <button id="mobile-menu-btn" class="md:hidden focus:outline-none">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <nav id="mobile-menu" class="hidden bg-purple-700 text-white px-4 py-2 md:hidden">
+      <a href="#products" class="block py-2 border-b border-purple-500 hover:bg-purple-800">محصولات</a>
+      <a href="#about" class="block py-2 border-b border-purple-500 hover:bg-purple-800">درباره ما</a>
+      <a href="#contact" class="block py-2 hover:bg-purple-800">تماس با ما</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 text-white py-20 px-6 text-center sm:px-12 md:px-24">
+    <h2 class="text-5xl font-bold mb-4 drop-shadow-lg">لباس‌های به‌روز، شیک و باکیفیت</h2>
+    <p class="text-xl max-w-xl mx-auto mb-8 drop-shadow-md">
+      جدیدترین مدهای روز دنیا را با بهترین قیمت‌ها از فروشگاه ما بخواهید.
+    </p>
+    <a href="#products" class="inline-block bg-white text-purple-700 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 transition">
+      مشاهده محصولات
+    </a>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="container mx-auto px-6 py-16">
+    <h3 class="text-4xl font-extrabold text-center mb-12">محصولات ویژه</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+      <!-- Product 1 -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80" 
+          alt="پیراهن مردانه آبی" class="w-full h-64 object-cover" />
+        <div class="p-6">
+          <h4 class="text-xl font-bold mb-2">پیراهن مردانه آبی</h4>
+          <p class="text-gray-600 mb-4">پیراهن کتان سبک و مناسب استفاده روزمره.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-purple-700 font-bold text-lg">۲۸۰,۰۰۰ تومان</span>
+            <button class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">خرید</button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 2 -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+        <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=600&q=80" 
+          alt="کت زنانه زمستانی" class="w-full h-64 object-cover" />
+        <div class="p-6">
+          <h4 class="text-xl font-bold mb-2">کت زنانه زمستانی</h4>
+          <p class="text-gray-600 mb-4">کت گرم با پارچه ضد باد و طراحی شیک. </p>
+          <div class="flex justify-between items-center">
+            <span class="text-purple-700 font-bold text-lg">۵۶۰,۰۰۰ تومان</span>
+            <button class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">خرید</button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 3 -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+        <img src="https://images.unsplash.com/photo-1495121605193-b116b5b09a5e?auto=format&fit=crop&w=600&q=80" 
+          alt="شلوار جین مردانه" class="w-full h-64 object-cover" />
+        <div class="p-6">
+          <h4 class="text-xl font-bold mb-2">شلوار جین مردانه</h4>
+          <p class="text-gray-600 mb-4">شلوار جین مقاوم و راحت برای فعالیت روزمره.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-purple-700 font-bold text-lg">۳۲۰,۰۰۰ تومان</span>
+            <button class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">خرید</button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 4 -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+        <img src="https://images.unsplash.com/photo-1555529669-86130d3dc9a3?auto=format&fit=crop&w=600&q=80" 
+          alt="تاپ زنانه مجلسی" class="w-full h-64 object-cover" />
+        <div class="p-6">
+          <h4 class="text-xl font-bold mb-2">تاپ زنانه مجلسی</h4>
+          <p class="text-gray-600 mb-4">تاپ با پارچه براق مناسب مجالس و مهمانی‌ها.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-purple-700 font-bold text-lg">۲۷۰,۰۰۰ تومان</span>
+            <button class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">خرید</button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 5 -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+        <img src="https://images.unsplash.com/photo-1542068829-1115f7259450?auto=format&fit=crop&w=600&q=80" 
+          alt="کفش ورزشی مردانه" class="w-full h-64 object-cover" />
+        <div class="p-6">
+          <h4 class="text-xl font-bold mb-2">کفش ورزشی مردانه</h4>
+          <p class="text-gray-600 mb-4">کفش سبک و راحت برای ورزش و پیاده‌روی.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-purple-700 font-bold text-lg">۴۵۰,۰۰۰ تومان</span>
+            <button class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">خرید</button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 6 -->
+      <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+        <img src="https://images.unsplash.com/photo-1523289333742-c9dcff87688f?auto=format&fit=crop&w=600&q=80" 
+          alt="کلاه آفتابی زنانه" class="w-full h-64 object-cover" />
+        <div class="p-6">
+          <h4 class="text-xl font-bold mb-2">کلاه آفتابی زنانه</h4>
+          <p class="text-gray-600 mb-4">کلاه سبک و خنک مناسب فضای باز و تابستان.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-purple-700 font-bold text-lg">۱۵۰,۰۰۰ تومان</span>
+            <button class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">خرید</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="bg-white py-16 px-6 md:px-24 text-center max-w-4xl mx-auto rounded-lg shadow-md mb-16">
+    <h3 class="text-3xl font-bold mb-6 text-purple-700">درباره فروشگاه ما</h3>
+    <p class="text-gray-700 leading-relaxed text-lg">
+      فروشگاه لباس مدرن، مفتخر است که بهترین لباس‌ها با کیفیت بالا و طراحی مد روز را به مشتریان عزیز ارائه دهد.
+      هدف ما ایجاد تجربه خریدی آسان، مطمئن و لذت‌بخش است.
+    </p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-700 text-white py-16 px-6 md:px-24 text-center rounded-lg max-w-4xl mx-auto mb-16">
+    <h3 class="text-3xl font-bold mb-6">تماس با ما</h3>
+    <p class="mb-6 text-lg">برای سوالات، پیشنهادات و یا همکاری با ما تماس بگیرید.</p>
+    <div class="space-y-4">
+      <p>ایمیل: info@modernclothingstore.com</p>
+      <p>تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+      <p>آدرس: تهران، خیابان ولیعصر، پلاک ۱۰</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-gray-400 py-6 text-center">
+    <p>© ۲۰۲۴ فروشگاه لباس مدرن | طراحی شده با ♥ توسط هوش مصنوعی</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => {
+      if (menu.classList.contains('hidden')) {
+        menu.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
+

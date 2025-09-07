@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHAT APPLICATION</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+    </style>
+</head>
+<body>
+    <div class="title">MY CHAT </div>
+    <div class="main">
+        <div class="sidebar">
+            <h3>Online Users</h3>
+            <ul id="online-users"></ul>
+        </div>
+        <div class="chat-area">
+            <ul class="message-container" id="message-container"></ul>
+            <form class="message-form" id="message-form">
+                <input type="text" name="message-input" id="message-input" class="message-input" placeholder="Type a message...">
+                <button type="submit" class="send-button">Send</button>
+            </form>
+        </div>
+    </div>
+    <h3 class="clients-total" id="clients-total"> total clients : 0</h3>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
